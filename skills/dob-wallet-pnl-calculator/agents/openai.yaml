@@ -1,0 +1,6 @@
+interface:
+  display_name: "DOB Wallet P&L Calculator"
+  short_description: "Static wallet P&L sanity-check calculator for comparing deposits, withdrawals, holdings value, and rough realized vs unrealized results."
+  default_prompt: "Use DOB Wallet P&L Calculator by Ben Ison"
+policy:
+  allow_implicit_invocation: true

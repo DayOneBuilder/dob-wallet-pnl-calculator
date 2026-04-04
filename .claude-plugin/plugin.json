@@ -1,0 +1,12 @@
+{
+  "name": "dob-wallet-pnl-calculator",
+  "description": "Static wallet P&L sanity-check calculator for comparing deposits, withdrawals, holdings value, and rough realized vs unrealized results.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ben Ison",
+    "email": "ben@dayonebuilder.online"
+  },
+  "homepage": "https://dayonebuilder.online/products/wallet-pnl-calculator/",
+  "repository": "https://github.com/DayOneBuilder/dob-wallet-pnl-calculator",
+  "license": "MIT"
+}

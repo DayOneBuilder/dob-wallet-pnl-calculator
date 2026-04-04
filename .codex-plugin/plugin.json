@@ -1,0 +1,33 @@
+{
+  "name": "dob-wallet-pnl-calculator",
+  "version": "0.1.0",
+  "description": "Static wallet P&L sanity-check calculator for comparing deposits, withdrawals, holdings value, and rough realized vs unrealized results.",
+  "author": {
+    "name": "Ben Ison",
+    "email": "ben@dayonebuilder.online",
+    "url": "https://dayonebuilder.online"
+  },
+  "homepage": "https://dayonebuilder.online/products/wallet-pnl-calculator/",
+  "repository": "https://github.com/DayOneBuilder/dob-wallet-pnl-calculator",
+  "license": "MIT",
+  "keywords": [
+    "crypto",
+    "agent-product"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DayOneBuilder Wallet P&L Calculator",
+    "shortDescription": "Static wallet P&L sanity-check calculator for comparing deposits, withdrawals, holdings value, and rough realized vs unrealized results.",
+    "longDescription": "Static wallet P&L sanity-check calculator for comparing deposits, withdrawals, holdings value, and rough realized vs unrealized results.",
+    "developerName": "Ben Ison",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://dayonebuilder.online/products/wallet-pnl-calculator/",
+    "defaultPrompt": [
+      "Install dayonebuilder/dob-wallet-pnl-calculator by Ben Ison."
+    ],
+    "brandColor": "#9EF0C0"
+  }
+}

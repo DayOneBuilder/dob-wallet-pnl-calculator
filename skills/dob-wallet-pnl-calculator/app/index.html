@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wallet P&L Calculator</title>
+    <meta
+      name="description"
+      content="Free browser calculator for rough wallet-level P&L. Compare deposits, withdrawals, current holdings value, and remaining cost basis in one place."
+    />
+    <link rel="stylesheet" href="./calculator.css" />
+    <script defer src="./calculator.js"></script>
+  </head>
+  <body class="standalone-app">
+    <main class="shell">
+      <section class="panel">
+        <div class="hero">
+          <p class="eyebrow">DayOneBuilder free core</p>
+          <h1>Wallet P&L Calculator</h1>
+          <p class="lede">
+            Check whether a wallet is actually up or down before you trust the rough number in your head. This keeps the math simple: capital in, value out, what is still in the wallet, and the cost basis still attached to that open bag.
+          </p>
+          <div class="inline-links">
+            <a href="https://dayonebuilder.online/products/wallet-pnl-calculator/">Product page</a>
+            <a href="https://checkout.dayonebuilder.online/donate/wallet-pnl-calculator">Support future updates</a>
+          </div>
+        </div>
+
+        <section class="calculator-section">
+          <div class="section-heading">
+            <h2>Run the numbers</h2>
+            <p>Use external capital in and out. Leave out transfers between your own wallets or the result gets noisy fast.</p>
+          </div>
+
+          <div class="calculator-shell">
+            <div class="calc-grid">
+              <label class="field">
+                <span>Total deposits / capital in</span>
+                <input id="depositsInput" type="number" min="0" step="0.01" value="10000" />
+                <small>Total external capital added to the wallet for the period you care about.</small>
+              </label>
+
+              <label class="field">
+                <span>Total withdrawals / capital out</span>
+                <input id="withdrawalsInput" type="number" min="0" step="0.01" value="2500" />
+                <small>Total value already taken out of the wallet.</small>
+              </label>
+
+              <label class="field">
+                <span>Current holdings value</span>
+                <input id="holdingsValueInput" type="number" min="0" step="0.01" value="9200" />
+                <small>What the wallet still holds right now at current prices.</small>
+              </label>
+
+              <label class="field">
+                <span>Current holdings cost basis</span>
+                <input id="holdingsBasisInput" type="number" min="0" step="0.01" value="7000" />
+                <small>The basis still attached to the open position that remains in the wallet.</small>
+              </label>
+            </div>
+
+            <div class="example-row">
+              <button class="example-chip" type="button" data-deposits="10000" data-withdrawals="1000" data-holdings="14000" data-basis="9000">Mostly unrealized</button>
+              <button class="example-chip" type="button" data-deposits="10000" data-withdrawals="6000" data-holdings="7000" data-basis="4000">Round trip winner</button>
+              <button class="example-chip" type="button" data-deposits="10000" data-withdrawals="12000" data-holdings="1500" data-basis="500">Pulled profit</button>
+              <button class="example-chip" type="button" data-deposits="10000" data-withdrawals="2000" data-holdings="5000" data-basis="6000">Still underwater</button>
+            </div>
+
+            <div class="ratio-preview" id="consistencyNote"></div>
+
+            <div class="results-grid">
+              <article class="stat">
+                <span class="stat-label">Total P&amp;L</span>
+                <strong class="stat-value" id="totalPnl">$0.00</strong>
+                <span class="stat-note">Withdrawals plus current holdings minus deposits.</span>
+              </article>
+              <article class="stat">
+                <span class="stat-label">Total return</span>
+                <strong class="stat-value" id="totalReturnPct">0.00%</strong>
+                <span class="stat-note" id="returnNote">Relative to total deposits.</span>
+              </article>
+              <article class="stat">
+                <span class="stat-label">Net capital still in play</span>
+                <strong class="stat-value tone-neutral" id="netCapital">$0.00</strong>
+                <span class="stat-note">Deposits minus withdrawals.</span>
+              </article>
+              <article class="stat">
+                <span class="stat-label">Realized cost basis</span>
+                <strong class="stat-value tone-neutral" id="realizedBasis">$0.00</strong>
+                <span class="stat-note">Deposits minus the basis still sitting in the wallet.</span>
+              </article>
+              <article class="stat">
+                <span class="stat-label">Realized P&amp;L</span>
+                <strong class="stat-value" id="realizedPnl">$0.00</strong>
+                <span class="stat-note">Withdrawals minus realized cost basis.</span>
+              </article>
+              <article class="stat">
+                <span class="stat-label">Unrealized P&amp;L</span>
+                <strong class="stat-value" id="unrealizedPnl">$0.00</strong>
+                <span class="stat-note">Current holdings value minus current holdings cost basis.</span>
+              </article>
+            </div>
+
+            <div class="summary" id="explanation"></div>
+
+            <div class="assumptions">
+              <p><strong>Scope:</strong> rough wallet-level only. No tax lots, gas, staking accrual detail, or transfers between wallets you still control.</p>
+              <p class="formula-line">Formula: total P&amp;L = withdrawals + current holdings value - deposits</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
